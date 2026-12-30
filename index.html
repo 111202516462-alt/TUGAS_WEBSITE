@@ -1,0 +1,704 @@
+
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>ARPA UDINUS</title>
+<link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
+<link href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.min.css" rel="stylesheet">
+
+<style>
+body {
+    background:#fff;
+    color:#212529;
+    transition:background .3s,color .3s;
+    font-family:Arial,sans-serif;
+}
+
+.dark-mode {
+    background:#212529;
+    color:#f8f9fa;
+}
+
+.dark-mode .navbar,
+.dark-mode .card,
+.dark-mode .card-footer {
+    background:#343a40!important;
+    color:#fff!important;
+}
+
+.dark-mode .navbar-brand,
+.dark-mode .nav-link,
+.dark-mode .card-title,
+.dark-mode .card-text {
+    color:#fff!important;
+}
+
+.dark-mode .bg-primary-subtle {
+    background:#343a40!important;
+}
+
+.dark-mode .text-secondary {
+    color:#ced4da!important;
+}
+
+.dark-mode footer {
+    background:#111418!important;
+}
+
+.page-screen {
+    display:none;
+    min-height:80vh;
+    animation:pageEnter .45s ease;
+}
+
+.page-screen.active {
+    display:block;
+}
+
+@keyframes pageEnter {
+    from {opacity:0;transform:translateY(15px)}
+    to {opacity:1;transform:translateY(0)}
+}
+
+.auth-background {
+    min-height:85vh;
+    display:flex;
+    justify-content:center;
+    align-items:center;
+    padding:35px 15px;
+    background:radial-gradient(circle at top,#293c58,#080d18 70%);
+}
+
+.auth-box {
+    width:100%;
+    max-width:440px;
+    padding:35px;
+    border-radius:24px;
+    background:#111b2a;
+    border:1px solid #ffffff25;
+    color:white;
+    box-shadow:0 20px 70px #0009;
+}
+
+.auth-title {
+    color:#ff5364;
+    font-weight:900;
+    letter-spacing:3px;
+}
+
+.auth-input {
+    background:#0b1421;
+    color:white;
+    border:1px solid #344256;
+    padding:13px;
+}
+
+.auth-input:focus {
+    background:#0b1421;
+    color:white;
+    border-color:#ff5364;
+    box-shadow:0 0 0 3px #ff536425;
+}
+
+.auth-input::placeholder {
+    color:#8290a3;
+}
+
+.auth-button {
+    background:#e63950;
+    color:white;
+    padding:13px;
+    font-weight:bold;
+    border:0;
+}
+
+.auth-button:hover {
+    background:#ff5268;
+    color:white;
+}
+
+.lock-icon {
+    font-size:85px;
+    color:#ff5364;
+    margin:15px;
+    transition:.3s;
+}
+
+.lock-icon.unlock {
+    color:#38f5ad;
+    animation:unlock .8s ease forwards;
+}
+
+@keyframes unlock {
+    0% {transform:rotate(0) scale(1)}
+    30% {transform:rotate(-20deg) scale(1.2)}
+    60% {transform:rotate(20deg) scale(1.2)}
+    100% {transform:rotate(35deg) scale(0);opacity:0}
+}
+
+.dashboard-box {
+    background:#111b2a;
+    color:white;
+    border:1px solid #ffffff25;
+    border-radius:20px;
+    padding:30px;
+}
+
+.dashboard-icon {
+    font-size:65px;
+    color:#38f5ad;
+}
+
+.role-admin {
+    background:#dc3545;
+}
+
+.role-member {
+    background:#0d6efd;
+}
+
+footer {
+    margin-top:0;
+}
+
+@media(max-width:700px) {
+    .navbar-nav {
+        flex-wrap:wrap;
+        justify-content:center;
+    }
+
+    .navbar-nav .nav-link {
+        font-size:12px;
+    }
+
+    .auth-box {
+        padding:25px;
+    }
+}
+</style>
+</head>
+
+<body>
+
+<nav class="navbar navbar-expand bg-white shadow-sm">
+    <div class="container flex-wrap">
+        <a class="navbar-brand fw-bold" href="#" onclick="showPage('home')">ARPA UDINUS</a>
+
+        <div class="navbar-nav ms-auto flex-row gap-2 align-items-center">
+            <a class="nav-link" href="#" onclick="showPage('home')">Home</a>
+            <a class="nav-link" href="#produk" onclick="showPage('home')">Produk</a>
+            <a class="nav-link" href="#galeri" onclick="showPage('home')">Galeri</a>
+            <a class="nav-link" href="#schedule" onclick="showPage('home')">Jadwal</a>
+            <a class="nav-link" href="#about-me" onclick="showPage('home')">About</a>
+
+            <button type="button" id="darkButton" class="btn btn-dark btn-sm">
+                <i class="bi bi-moon-fill"></i>
+            </button>
+
+            <button type="button" id="lightButton" class="btn btn-light border btn-sm">
+                <i class="bi bi-sun-fill"></i>
+            </button>
+
+            <button id="authLink" class="btn btn-danger btn-sm" onclick="showPage('login')">
+                <i class="bi bi-lock-fill"></i> Login
+            </button>
+        </div>
+    </div>
+</nav>
+
+<!-- HOME -->
+<div id="homePage" class="page-screen active">
+
+<section class="bg-primary-subtle py-5">
+    <div class="container">
+        <div class="row align-items-center justify-content-center g-4">
+            <div class="col-md-6">
+                <h1 class="fw-bold">ARPA UDINUS</h1>
+                <h4>Digital Tools & Script Store</h4>
+                <p class="text-secondary">Temukan berbagai bot, script, tools developer, dan produk digital untuk kebutuhan teknologi serta pembelajaran keamanan siber.</p>
+                <a href="#produk" class="btn btn-danger">Lihat Produk</a>
+            </div>
+            <div class="col-md-4">
+                <img src="arpaudinus.jpeg" class="img-fluid rounded" alt="ARPA UDINUS">
+            </div>
+        </div>
+    </div>
+</section>
+
+<section id="produk" class="py-5">
+    <div class="container">
+        <h2 class="text-center fw-bold mb-2">Katalog Produk</h2>
+        <p class="text-center text-secondary mb-4">Produk digital ARPA UDINUS</p>
+
+        <div class="row g-4">
+
+            <div class="col-12 col-sm-6 col-lg-4">
+                <div class="card h-100">
+                    <img src="bot.jpeg" class="card-img-top img-fluid" alt="Bot WhatsApp">
+                    <div class="card-body">
+                        <span class="badge text-bg-success mb-2">BOT WA</span>
+                        <h5 class="card-title fw-bold">BOT WhatsApp ARPA UDINUS</h5>
+                        <p class="card-text">Bot WhatsApp untuk memberikan layanan kepada customer.</p>
+                        <h5 class="fw-bold">Rp5.000/hari</h5>
+                    </div>
+                    <div class="card-footer bg-white border-0">
+                        <a href="https://wa.me/628818671759?text=Halo%2C%20saya%20tertarik%20BOT%20WhatsApp%20ARPA%20UDINUS" class="btn btn-success w-100">Daftar Kelas</a>
+                    </div>
+                </div>
+            </div>
+
+            <div class="col-12 col-sm-6 col-lg-4">
+                <div class="card h-100">
+                    <img src="scriptbotwa.png" class="card-img-top img-fluid" alt="Script Bot WA">
+                    <div class="card-body">
+                        <span class="badge text-bg-primary mb-2">SCRIPT BOT</span>
+                        <h5 class="card-title fw-bold">Script Bot WA</h5>
+                        <p class="card-text">Script bot WhatsApp untuk automasi layanan customer.</p>
+                        <h5 class="fw-bold">Rp35.000/1000 fitur</h5>
+                    </div>
+                    <div class="card-footer bg-white border-0">
+                        <a href="https://wa.me/628818671759" class="btn btn-success w-100">Konsultasi Layanan</a>
+                    </div>
+                </div>
+            </div>
+
+            <div class="col-12 col-sm-6 col-lg-4">
+                <div class="card h-100">
+                    <img src="telegram-bot.jpg" class="card-img-top img-fluid" alt="Telegram Bot">
+                    <div class="card-body">
+                        <span class="badge text-bg-info mb-2">TELEGRAM BOT</span>
+                        <h5 class="card-title fw-bold">Telegram Bot</h5>
+                        <p class="card-text">Script bot Telegram untuk automasi layanan customer.</p>
+                        <h5 class="fw-bold">Rp10.000/hari</h5>
+                    </div>
+                    <div class="card-footer bg-white border-0">
+                        <a href="https://wa.me/628818671759" class="btn btn-success w-100">Jadwalkan Konsultasi</a>
+                    </div>
+                </div>
+            </div>
+
+            <div class="col-12 col-sm-6 col-lg-4">
+                <div class="card h-100">
+                    <img src="trojan.png" class="card-img-top img-fluid" alt="Materi RAT">
+                    <div class="card-body">
+                        <span class="badge text-bg-danger mb-2">RAT</span>
+                        <h5 class="card-title fw-bold">Remote Access Trojan (RAT)</h5>
+                        <p class="card-text">Materi dan simulasi keamanan siber untuk memahami risiko akses jarak jauh di lingkungan pengujian berizin.</p>
+                        <h5 class="fw-bold">Hubungi Admin</h5>
+                    </div>
+                    <div class="card-footer bg-white border-0">
+                        <a href="https://wa.me/628818671759" class="btn btn-success w-100">Tanya Produk</a>
+                    </div>
+                </div>
+            </div>
+
+            <div class="col-12 col-sm-6 col-lg-4">
+                <div class="card h-100">
+                    <img src="virus.png" class="card-img-top img-fluid" alt="Malware Analysis">
+                    <div class="card-body">
+                        <span class="badge text-bg-dark mb-2">MALWARE ANALYSIS</span>
+                        <h5 class="card-title fw-bold">Script Malware</h5>
+                        <p class="card-text">Materi analisis malware dan simulasi aman untuk mempelajari deteksi ancaman digital.</p>
+                        <h5 class="fw-bold">Hubungi Admin</h5>
+                    </div>
+                    <div class="card-footer bg-white border-0">
+                        <a href="https://wa.me/628818671759" class="btn btn-success w-100">Tanya Produk</a>
+                    </div>
+                </div>
+            </div>
+
+            <div class="col-12 col-sm-6 col-lg-4">
+                <div class="card h-100">
+                    <img src="produck.png" class="card-img-top img-fluid" alt="Digital Tools">
+                    <div class="card-body">
+                        <span class="badge text-bg-secondary mb-2">DIGITAL TOOLS</span>
+                        <h5 class="card-title fw-bold">Tools Digital Lainnya</h5>
+                        <p class="card-text">Koleksi script, tools developer, dan produk digital lainnya.</p>
+                        <h5 class="fw-bold">Hubungi Admin</h5>
+                    </div>
+                    <div class="card-footer bg-white border-0">
+                        <a href="https://wa.me/628818671759" class="btn btn-success w-100">Tanya Produk</a>
+                    </div>
+                </div>
+            </div>
+
+        </div>
+    </div>
+</section>
+
+<section id="galeri" class="bg-primary-subtle py-5">
+    <div class="container">
+        <h2 class="text-center fw-bold mb-4">Galeri</h2>
+        <div class="row g-3">
+            <div class="col-6 col-md-4">
+                <img src="gallery1.jpeg" class="img-fluid w-100 rounded" alt="Galeri 1">
+            </div>
+            <div class="col-6 col-md-4">
+                <img src="gallery2.jpeg" class="img-fluid w-100 rounded" alt="Galeri 2">
+            </div>
+            <div class="col-6 col-md-4">
+                <img src="arpaudinus.jpeg" class="img-fluid w-100 rounded" alt="Galeri 3">
+            </div>
+        </div>
+    </div>
+</section>
+
+<section id="schedule" class="container py-5">
+    <div class="text-center mb-4">
+        <h2 class="fw-bold">Jadwal Kelas Terbuka</h2>
+        <p class="text-secondary">Informasi jadwal terbaru program edukasi ARPA UDINUS.</p>
+    </div>
+    <div class="row g-3">
+        <div class="col-md-6"><div class="border rounded p-3 h-100"><h5 class="fw-bold">Kelas terbuka 1</h5><p class="mb-0">Cara pembuatan bot WA</p></div></div>
+        <div class="col-md-6"><div class="border rounded p-3 h-100"><h5 class="fw-bold">Kelas terbuka 2</h5><p class="mb-0">Cara pembuatan script bot</p></div></div>
+        <div class="col-md-6"><div class="border rounded p-3 h-100"><h5 class="fw-bold">Kelas terbuka 3</h5><p class="mb-0">Cara pembuatan bot Telegram</p></div></div>
+        <div class="col-md-6"><div class="border rounded p-3 h-100"><h5 class="fw-bold">Kelas terbuka 4</h5><p class="mb-0">Analisis malware</p></div></div>
+    </div>
+</section>
+
+<section id="about-me" class="bg-primary-subtle py-5">
+    <div class="container">
+        <h2 class="text-center fw-bold mb-4">About Me</h2>
+        <div class="d-flex flex-column flex-sm-row align-items-center justify-content-center gap-4">
+            <div class="ratio ratio-1x1 rounded-circle overflow-hidden flex-shrink-0" style="width:180px">
+                <img src="arpaudinus.jpeg" class="w-100 h-100 object-fit-cover" alt="Profil ARPA UDINUS">
+            </div>
+            <div>
+                <h3 class="fw-bold text-center text-sm-start">Halo, saya pemilik ARPA UDINUS</h3>
+                <p class="text-secondary mb-0">Saya memiliki ketertarikan pada teknologi digital, pengembangan tools, dan keamanan siber. Melalui ARPA UDINUS, saya ingin berbagi produk, pengetahuan, serta edukasi keamanan digital yang bermanfaat dan bertanggung jawab.</p>
+            </div>
+        </div>
+    </div>
+</section>
+
+<section class="container py-4">
+    <div class="row row-cols-2 row-cols-sm-4 text-center g-2">
+        <div class="col"><a href="#" onclick="showPage('home')" class="text-decoration-none text-dark fw-semibold">Home</a></div>
+        <div class="col"><a href="#produk" class="text-decoration-none text-dark fw-semibold">Produk</a></div>
+        <div class="col"><a href="#galeri" class="text-decoration-none text-dark fw-semibold">Galeri</a></div>
+        <div class="col"><a href="#about-me" class="text-decoration-none text-dark fw-semibold">About Me</a></div>
+    </div>
+</section>
+
+<footer class="bg-dark text-white text-center py-4">
+    <h5 class="fw-bold">ARPA UDINUS</h5>
+    <p class="text-white-50">Edukasi Keamanan Siber & Perlindungan Digital</p>
+    <div class="d-flex justify-content-center gap-3">
+        <a href="#" class="text-white text-decoration-none">Instagram</a>
+        <a href="#" class="text-white text-decoration-none">Telegram</a>
+        <a href="https://wa.me/628818671759" class="text-white text-decoration-none">WhatsApp</a>
+    </div>
+    <p class="text-white-50 small mt-3 mb-0">ARPA UDINUS © 2026</p>
+</footer>
+
+</div>
+
+<!-- LOGIN -->
+<div id="loginPage" class="page-screen">
+    <div class="auth-background">
+        <div class="auth-box text-center">
+            <div class="auth-title fs-3">ARPA UDINUS</div>
+            <p class="text-secondary">SECURE AUTHENTICATION SYSTEM</p>
+
+            <div class="lock-icon" id="lockIcon">
+                <i class="bi bi-lock-fill"></i>
+            </div>
+
+            <h3 class="fw-bold">SYSTEM LOCKED</h3>
+            <p class="text-secondary">Masukkan kunci untuk membuka akses.</p>
+
+            <div id="loginMessage" class="small mb-3" aria-live="polite">Menunggu autentikasi...</div>
+
+            <form id="loginForm">
+                <input class="form-control auth-input mb-3" name="identity" placeholder="Username atau Email" maxlength="150" required>
+                <input class="form-control auth-input mb-3" type="password" name="password" placeholder="Password" maxlength="72" required>
+                <button class="btn auth-button w-100" id="loginButton">
+                    <i class="bi bi-unlock"></i> UNLOCK SYSTEM
+                </button>
+            </form>
+
+            <p class="mt-4 text-secondary">
+                Belum punya akun?
+                <a href="#" onclick="showPage('register')" class="text-danger">Buat akun</a>
+            </p>
+
+            <a href="#" onclick="showPage('home')" class="text-secondary small">Kembali ke website</a>
+        </div>
+    </div>
+</div>
+
+<!-- REGISTER -->
+<div id="registerPage" class="page-screen">
+    <div class="auth-background">
+        <div class="auth-box">
+            <div class="auth-title fs-3 text-center">ARPA UDINUS</div>
+            <p class="text-secondary text-center">CREATE YOUR ACCOUNT</p>
+
+            <div id="registerMessage" class="small mb-3" aria-live="polite"></div>
+
+            <form id="registerForm">
+                <input class="form-control auth-input mb-3" name="username" placeholder="Username" pattern="[a-zA-Z0-9_.-]+" minlength="3" maxlength="30" required>
+                <input class="form-control auth-input mb-3" type="email" name="email" placeholder="Email" required>
+                <input class="form-control auth-input mb-3" type="password" name="password" placeholder="Password minimal 10 karakter" minlength="10" maxlength="72" required>
+                <input class="form-control auth-input mb-3" type="password" name="confirm" placeholder="Ulangi password" required>
+
+                <div class="alert alert-info small">
+                    Akun baru otomatis mendapatkan status MEMBER.
+                </div>
+
+                <button class="btn auth-button w-100">CREATE ACCOUNT</button>
+            </form>
+
+            <p class="text-center mt-4">
+                Sudah punya akun?
+                <a href="#" onclick="showPage('login')" class="text-danger">Login</a>
+            </p>
+        </div>
+    </div>
+</div>
+
+<!-- DASHBOARD -->
+<div id="dashboardPage" class="page-screen">
+    <div class="container py-5">
+        <div class="dashboard-box text-center">
+            <div class="dashboard-icon">
+                <i class="bi bi-shield-lock-fill"></i>
+            </div>
+
+            <h2 class="fw-bold mt-3">ACCESS GRANTED</h2>
+            <p class="text-secondary">Autentikasi berhasil. Selamat datang.</p>
+
+            <h3 id="dashboardUsername" class="mt-4">Username</h3>
+
+            <div class="my-3">
+                <span id="dashboardRole" class="badge fs-6 p-3">MEMBER</span>
+            </div>
+
+            <p id="dashboardDescription">Kamu berhasil masuk ke sistem ARPA UDINUS.</p>
+
+            <button class="btn btn-danger mt-3" onclick="logoutUser()">
+                <i class="bi bi-box-arrow-right"></i> LOGOUT
+            </button>
+
+            <button class="btn btn-outline-light mt-3" onclick="showPage('home')">
+                Kembali ke Website
+            </button>
+        </div>
+    </div>
+</div>
+
+<script>
+let csrfToken = '';
+let currentUser = null;
+
+function showPage(page) {
+    document.querySelectorAll('.page-screen').forEach(element => {
+        element.classList.remove('active');
+    });
+
+    const target = document.getElementById(page + 'Page');
+
+    if (target) {
+        target.classList.add('active');
+    }
+
+    window.scrollTo({top:0,behavior:'smooth'});
+
+    if (page === 'home') {
+        history.replaceState(null,'',location.pathname);
+    } else {
+        history.replaceState(null,'','#' + page);
+    }
+}
+
+async function refreshSession() {
+    try {
+        const response = await fetch('api/me.php');
+        const data = await response.json();
+
+        csrfToken = data.csrf || '';
+        currentUser = data.loggedIn ? data.user : null;
+
+        updateAuthButton();
+
+        if (currentUser) {
+            document.getElementById('dashboardUsername').textContent = currentUser.username;
+
+            const role = currentUser.role.toUpperCase();
+            const roleElement = document.getElementById('dashboardRole');
+
+            roleElement.textContent = role;
+            roleElement.className = 'badge fs-6 p-3 ' +
+                (role === 'ADMIN' ? 'role-admin' : 'role-member');
+
+            document.getElementById('dashboardDescription').textContent =
+                role === 'ADMIN'
+                ? 'Akses ADMIN berhasil diverifikasi.'
+                : 'Akses MEMBER berhasil diverifikasi.';
+        }
+
+    } catch (error) {
+        console.error('Session error:',error);
+    }
+}
+
+function updateAuthButton() {
+    const button = document.getElementById('authLink');
+
+    if (currentUser) {
+        button.innerHTML = '<i class="bi bi-person-check-fill"></i> ' +
+            currentUser.username;
+        button.onclick = () => showPage('dashboard');
+    } else {
+        button.innerHTML = '<i class="bi bi-lock-fill"></i> Login';
+        button.onclick = () => showPage('login');
+    }
+}
+
+document.getElementById('darkButton').addEventListener('click',() => {
+    document.body.classList.add('dark-mode');
+});
+
+document.getElementById('lightButton').addEventListener('click',() => {
+    document.body.classList.remove('dark-mode');
+});
+
+document.getElementById('loginForm').addEventListener('submit',async function(event) {
+    event.preventDefault();
+
+    const form = new FormData(this);
+    const message = document.getElementById('loginMessage');
+    const button = document.getElementById('loginButton');
+    const lock = document.getElementById('lockIcon');
+
+    button.disabled = true;
+    message.textContent = 'MEMERIKSA KUNCI...';
+    message.className = 'small mb-3 text-warning';
+
+    try {
+        const response = await fetch('api/login.php',{
+            method:'POST',
+            headers:{
+                'Content-Type':'application/json',
+                'X-CSRF-Token':csrfToken
+            },
+            body:JSON.stringify({
+                identity:form.get('identity'),
+                password:form.get('password')
+            })
+        });
+
+        const result = await response.json();
+
+        if (!response.ok) {
+            message.textContent = result.message || 'Kunci tidak cocok.';
+            message.className = 'small mb-3 text-danger';
+            lock.innerHTML = '<i class="bi bi-lock-fill"></i>';
+            lock.classList.remove('unlock');
+        } else {
+            message.textContent = 'ACCESS GRANTED — ' + result.role.toUpperCase();
+            message.className = 'small mb-3 text-success';
+
+            lock.classList.add('unlock');
+
+            await refreshSession();
+
+            setTimeout(() => {
+                showPage('dashboard');
+            },900);
+        }
+
+    } catch (error) {
+        message.textContent = 'Server tidak dapat dihubungi.';
+        message.className = 'small mb-3 text-danger';
+    }
+
+    button.disabled = false;
+});
+
+document.getElementById('registerForm').addEventListener('submit',async function(event) {
+    event.preventDefault();
+
+    const form = new FormData(this);
+    const message = document.getElementById('registerMessage');
+
+    if (form.get('password') !== form.get('confirm')) {
+        message.textContent = 'Password tidak sama.';
+        message.className = 'small mb-3 text-danger';
+        return;
+    }
+
+    message.textContent = 'Membuat akun...';
+    message.className = 'small mb-3 text-warning';
+
+    try {
+        const response = await fetch('api/register.php',{
+            method:'POST',
+            headers:{
+                'Content-Type':'application/json',
+                'X-CSRF-Token':csrfToken
+            },
+            body:JSON.stringify({
+                username:form.get('username'),
+                email:form.get('email'),
+                password:form.get('password')
+            })
+        });
+
+        const result = await response.json();
+
+        message.textContent = result.message;
+        message.className = result.ok
+            ? 'small mb-3 text-success'
+            : 'small mb-3 text-danger';
+
+        if (result.ok) {
+            this.reset();
+
+            setTimeout(() => {
+                showPage('login');
+            },1200);
+        }
+
+    } catch (error) {
+        message.textContent = 'Server tidak dapat dihubungi.';
+        message.className = 'small mb-3 text-danger';
+    }
+});
+
+async function logoutUser() {
+    try {
+        const response = await fetch('api/logout.php',{
+            method:'POST',
+            headers:{
+                'X-CSRF-Token':csrfToken
+            }
+        });
+
+        const result = await response.json();
+
+        if (!response.ok) {
+            alert(result.message || 'Logout gagal.');
+            return;
+        }
+
+        currentUser = null;
+        await refreshSession();
+        showPage('home');
+
+    } catch (error) {
+        alert('Server tidak dapat dihubungi.');
+    }
+}
+
+refreshSession();
+
+if (location.hash === '#login') showPage('login');
+if (location.hash === '#register') showPage('register');
+if (location.hash === '#dashboard') showPage('dashboard');
+</script>
+
+</body>
+</html>
